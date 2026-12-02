@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "voiceover": "voiceover.wav",
+  "manifest": "manifest.json",
+  "scenes": [{"kind": "video", "asset": "footage.mp4", "duration": 5, "trim": 0}]
+}

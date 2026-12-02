@@ -1,0 +1,7 @@
+# Storyboard and manifest
+
+Storyboard JSON version `1.0.0` requires width/height (even integers 16..3840), fps (1..60), voiceover (relative local path), manifest (relative JSON path) and 1..200 scenes. Each scene: kind `image` or `video`, asset path, duration .1..600 seconds, optional trim in seconds for videos. Timeline max 3600 seconds. Clips must contain sufficient source duration. Narration longer than timeline fails instead of truncating speech; shorter audio is padded. Optional music loops to fit; music_gain defaults to 0.12 and must be 0..1.
+
+Asset paths resolve against storyboard folder and cannot escape via `..`, absolute paths, URLs or symlinks. Manifest `assets` records need unique path, SHA-256, creator, source, license, evidence, reviewed_on, commercial_use true, attribution_required boolean, and attribution text when required. Use `python -c "import hashlib; print(hashlib.sha256(open('file.wav','rb').read()).hexdigest())"` to hash a file. Review evidence yourself: a boolean is an assertion, not a legal verification.
+
+Avoid fractional scene lengths that cannot land on frame boundaries. QA tolerates up to two frames or 150 ms of muxing/rounding difference. Source audio in video clips is intentionally discarded; all final audio comes from voiceover/music. No effects, text or subtitle fields are implemented. Keep source and result in separate folders and retain both for re-rendering.
