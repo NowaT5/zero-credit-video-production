@@ -1,30 +1,30 @@
-# Zero Credit Video Production 1.0.0
+# Zero Credit Video Production
 
-Portable Agent Skill by NowaT5. Python standard library + local FFmpeg/FFprobe. No API keys, paid APIs or runtime network requests. MIT covers original code; external tools/media retain their own licenses.
+`0creditvdo` turns a storyboard into an MP4 with local illustrations, Thai or English narration, and music. It uses no paid APIs or generation credits.
 
 ## Start with Codex
 
-Open Codex in a local folder for your video work. Paste this setup prompt:
+From Codex in your local video project, paste this setup request once.
 
 ```text
-Download https://github.com/NowaT5/zero-credit-video-production/releases/download/v1.0.0/0creditvdo-v1.0.0.zip
-Extract the 0creditvdo folder into .agents/skills/0creditvdo in this project. Read SKILL.md and run scripts/production.py check. Report any missing Python or FFmpeg components.
+Download https://github.com/NowaT5/zero-credit-video-production/releases/download/v1.1.0/0creditvdo-v1.1.0.zip
+Install the 0creditvdo folder under .agents/skills/0creditvdo in this project.
+Read the included README and references/toolchain.md, set up the local dependencies, and run scripts/storyboard_only.py check.
 ```
 
-The download is public. The package already names the folder and skill `0creditvdo`. Start a new session if the skill does not appear. [Codex skill discovery](https://developers.openai.com/codex/skills)
-
-Prepare a storyboard with the scene order and timings, local images or video clips, and a recorded narration file. Music is optional. Use assets you have permission to use. Attach the files or place them in the project and point Codex to them. Then paste:
+Attach just your storyboard or paste its text, then send:
 
 ```text
 $0creditvdo
-Use the supplied storyboard, visuals and narration. Render the final MP4 with FFmpeg and run technical QA. Return the final.mp4 and qa.json paths. Tell me if any required media is missing.
+Produce an MP4 from this storyboard. Create the illustrations, narration and music locally.
+Render and check the video, and return final.mp4 and qa.json.
 ```
 
-Play the final MP4 and review the scene order, text and sound before using it. The renderer uses supplied narration. Thai TTS inference and stock acquisition have yet to be verified. See [TEST-REPORT.md](TEST-REPORT.md).
+The default visual style is illustrated motion graphics. Offline eSpeak NG narration sounds synthetic. The Skill can also use rights-cleared artwork or footage.
 
-For manual installation, extract the whole folder into `~/.agents/skills/0creditvdo/` for Codex or `~/.claude/skills/0creditvdo/` for Claude Code. Invoke `$0creditvdo` in Codex or `/0creditvdo` in Claude Code. [Download the ZIP](https://github.com/NowaT5/zero-credit-video-production/releases/download/v1.0.0/0creditvdo-v1.0.0.zip)
+[Download the complete v1.1.0 Skill and source package](https://github.com/NowaT5/zero-credit-video-production/releases/download/v1.1.0/0creditvdo-v1.1.0.zip). The ZIP contains the newer workflow and tests. The commands below document the older asset-led scripts tracked in this repository.
 
-## Run locally
+## Legacy asset-led editing
 
 Install Python 3.10+ and FFmpeg with FFprobe, libx264 and AAC. Put executables on PATH, or set environment variables `FFMPEG` and `FFPROBE` to absolute executable paths. No Python packages are required.
 
