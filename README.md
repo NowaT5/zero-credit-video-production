@@ -2,16 +2,27 @@
 
 Portable Agent Skill by NowaT5. Python standard library + local FFmpeg/FFprobe. No API keys, paid APIs or runtime network requests. MIT covers original code; external tools/media retain their own licenses.
 
-## Install
+## Start with Codex
 
-Copy this entire folder, including scripts, references, assets and tests (not just SKILL.md):
+Open Codex in a local folder for your video work. Paste this setup prompt:
 
-- Codex personal: `~/.agents/skills/zero-credit-video-production/`; project: `.agents/skills/zero-credit-video-production/`. Invoke `$zero-credit-video-production`.
-- Claude Code personal: `~/.claude/skills/zero-credit-video-production/`; project: `.claude/skills/zero-credit-video-production/`. Invoke `/zero-credit-video-production`.
+```text
+Download https://github.com/NowaT5/zero-credit-video-production/releases/download/v1.0.0/0creditvdo-v1.0.0.zip
+Extract the 0creditvdo folder into .agents/skills/0creditvdo in this project. Read SKILL.md and run scripts/production.py check. Report any missing Python or FFmpeg components.
+```
 
-Use a fresh session if discovery has not refreshed. On Windows `~` is your user profile. Do not overwrite an existing installation without preserving its changes. Private GitHub sharing requires granting each recipient repository access. Installation into either application has not been tested in this build; portable file structure has been checked.
+The download is public. The package already names the folder and skill `0creditvdo`. Start a new session if the skill does not appear. [Codex skill discovery](https://developers.openai.com/codex/skills)
 
-Sources: [Codex skills](https://developers.openai.com/codex/skills), [Claude Code skills](https://code.claude.com/docs/en/skills).
+Prepare a storyboard with the scene order and timings, local images or video clips, and a recorded narration file. Music is optional. Use assets you have permission to use. Attach the files or place them in the project and point Codex to them. Then paste:
+
+```text
+$0creditvdo
+Use the supplied storyboard, visuals and narration. Render the final MP4 with FFmpeg and run technical QA. Return the final.mp4 and qa.json paths. Tell me if any required media is missing.
+```
+
+Play the final MP4 and review the scene order, text and sound before using it. The renderer uses supplied narration. Thai TTS inference and stock acquisition have yet to be verified. See [TEST-REPORT.md](TEST-REPORT.md).
+
+For manual installation, extract the whole folder into `~/.agents/skills/0creditvdo/` for Codex or `~/.claude/skills/0creditvdo/` for Claude Code. Invoke `$0creditvdo` in Codex or `/0creditvdo` in Claude Code. [Download the ZIP](https://github.com/NowaT5/zero-credit-video-production/releases/download/v1.0.0/0creditvdo-v1.0.0.zip)
 
 ## Run locally
 
